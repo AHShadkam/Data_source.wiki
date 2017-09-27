@@ -3,7 +3,9 @@ Welcome to the Data_source wiki!
 # Service Flash Info
 
 TRYQAXHIBSQL1
-[Source_data].[reports].[TBL_LIS_Flashes]
+[Source_data].[reports].[TBL_LIS_Flashes] 
+ 
+to get service flashes [Document Type]='Service Flash'
 
 ## [Product Div]
 026 --> Washer  
