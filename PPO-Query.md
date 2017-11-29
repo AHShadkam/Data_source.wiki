@@ -66,6 +66,7 @@ order by Part_Ins,COUNT(1) DESC
 ```
 
 # Model Decomp Attributes
+Run this on TRYQAXHIBSQL1 server
 ``` sql
 with my_data as
 (
