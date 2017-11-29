@@ -7,6 +7,28 @@ where prd_gro_id = '0026'
 AND orb_itm_id IN
 ('TIDEPOD','285785','W10721967')
 ```
+# FTC condition
+``` sql
+AND parts_all_inst_lst is not null 
+AND [ftc_fl]  = 1
+-- check that SO is completed
+AND [SO_STS_CD] = 'CO'
+-- check for PM checks
+AND [PM_CHK_FL] != 'P'
+-- check for recalls (the flag is not integer)
+AND [recall_fl] is null
+```
+
+# 2nd Attempt complete
+Be careful, to make sure a specific item is ordered, you need to 
+``` sql
+AND parts_all_inst_lst is not null 
+AND [SO_STS_CD] = 'CO'
+AND [ftc_fl]  is null
+-- sth has been ordered
+AND [cal_cd_15_cnt] > 0
+AND [svc_atp_no] =2   
+```
 
 # Source _ source of appliance 
 ``` sql
