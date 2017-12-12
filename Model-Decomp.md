@@ -37,5 +37,18 @@ Inner Join advdiag.model_attributes_lu_val as model_attributes_lu_val
 ON model_attr.model_attr_lu_val_id = model_attributes_lu_val.model_attr_lu_val_id
 where dcmp.raw_model_no = "11027042602"
 ```
-
-
+# QA Server Query
+this query will show all the attributes for specific item_no
+```sql
+SELECT model_attributes_lu.attribute_name,model_attributes_lu_val.value
+from  [source_data].[reports].[TBL_MDLDCP_model] as model
+Inner Join [source_data].[reports].[TBL_MDLDCP_model_attributes] as model_attr
+ON model.model_id = model_attr.model_id
+Inner Join [source_data].[reports].[TBL_MDLDCP_model_attributes_lu] as model_attributes_lu
+ON model_attr.attr_lu_id = model_attributes_lu.model_attr_lu_id
+Inner Join [source_data].[reports].[TBL_MDLDCP_model_attributes_lu_val] as model_attributes_lu_val
+ON model_attr.model_attr_lu_val_id = model_attributes_lu_val.model_attr_lu_val_id
+Where model.div_no = '026'
+and model.source_no = '417'
+and model.item_no = '41122'
+```
